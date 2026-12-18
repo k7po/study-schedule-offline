@@ -63,6 +63,8 @@ summary small{color:var(--mut);font-size:14px}
 .ch{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:14px;color:var(--mut)}
 .ch button{min-width:44px;border:1.5px solid var(--line);border-radius:10px;color:var(--ink);font-weight:600}
 .ch button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.ch button[data-s=part]{border-style:dashed;border-color:var(--teal);color:var(--teal);background:transparent}
+.ch small{font-size:12px;color:var(--mut)}
 .ex s{border:1.5px dashed var(--mut);border-radius:10px;padding:3px 12px;font-weight:600;text-decoration-thickness:2px}
 .ex b{color:var(--redt);font-weight:600}
 .qb{margin-top:10px;border:1.5px solid var(--line);border-radius:12px;padding:6px 14px;font-weight:600;font-size:15px}
@@ -184,15 +186,17 @@ function leaf(d){if(!valid(d))return'<div class="leaf"><b>التاريخ</b><div
  const n=num(d),h=toH(n),g=new Date(n*DAY);return`<div class="leaf"><b>${wd(n)}</b><div class="n">${g.getUTCDate()}</div>${GM[g.getUTCMonth()]}<br>${g.getUTCFullYear()}<i>${h[2]} ${HM[h[1]-1]}<br>${h[0]}</i></div>`}
 function hero(){const t=today(),nx=Object.entries(items).filter(([,v])=>!v.done&&!v.postponed&&valid(v.date)&&num(v.date)>=t&&terms[v.term]).sort((a,b)=>(a[1].date+(a[1].time||'99')).localeCompare(b[1].date+(b[1].time||'99')))[0];
  if(nx){const v=nx[1],s=(SEC.find(x=>x[0]==v.section)||[])[1];
-  $('hero').innerHTML=big(num(v.date))+`<div><p class="left">القادم ${when(num(v.date)-t)}</p><h2>${E(v.name)}</h2><p>${E([s,v.time&&tfmt(v.time),v.place].filter(Boolean).join('، '))}</p>${arr(v.chapters).length?`<p>ذاكرت ${arr(v.studied).length} من ${v.chapters.length} فصول</p>`:''}${arr(v.excluded).length?`<p>محذوف: الفصل ${v.excluded.map(E).join('، ')}</p>`:''}</div>`}
+  $('hero').innerHTML=big(num(v.date))+`<div><p class="left">القادم ${when(num(v.date)-t)}</p><h2>${E(v.name)}</h2><p>${E([s,v.time&&tfmt(v.time),v.place].filter(Boolean).join('، '))}</p>${arr(v.chapters).length?`<p>ذاكرت ${arr(v.studied).length} من ${v.chapters.length} فصول${arr(v.partial).length?`، وجزئيًا ${arr(v.partial).length}`:''}</p>`:''}${arr(v.excluded).length?`<p>محذوف: الفصل ${v.excluded.map(E).join('، ')}</p>`:''}</div>`}
  else $('hero').innerHTML=big(t)+`<div><h2>${loaded>1?'ما فيه موعد قادم مسجّل':'اليوم'}</h2>${loaded>1&&cur?'<button class="btn" data-a="add" data-s="final">أضف موعد النهائي</button>':''}</div>`}
 const mk=m=>m==1?'درجة':m==2?'درجتان':m>2&&m<11?m+' درجات':m+' درجة';
 const QT=['اختياري','صح وخطأ','توصيل','تعداد','مقالي','Case study','مسائل'];
 const exl=v=>arr(v.excluded).length||v.exText?`<div class="ch ex"><b>محذوف</b>${arr(v.excluded).map(c=>`<s>${E(c)}</s>`).join('')}${v.exText?`<s>${E(v.exText)}</s>`:''}</div>`:'';
 const qsl=v=>{const q=arr(v.qs);if(!q.length)return'';const mx=Math.max(...q.map(x=>+x.m||0)),sum=q.reduce((a,x)=>a+(+x.m||0),0);
  return`<div class="qs"><h4>نوع الأسئلة${sum?`<span>${mk(sum)}</span>`:''}</h4>${q.map(x=>`<div class="q"><b>${E(x.t)}</b><div>${+x.m?`<i style="width:${+x.m/mx*100}%"></i>`:''}</div><span>${+x.m?mk(+x.m):''}</span>${x.note?`<small>${E(x.note)}</small>`:''}</div>`).join('')}</div>`};
-function row([id,v]){const n=valid(v.date)?num(v.date)-today():null,st=arr(v.studied);
- return`<div class="it${v.done?' done':''}" data-id="${E(id)}">${leaf(v.date)}<div><button class="nm" data-a="edit">${E(v.name)}</button><div class="meta">${v.postponed?'<span class="tag">مؤجل</span>':''}${!v.done&&!v.postponed&&n!=null?`<span class="${n>=0&&n<8?'soon':''}">${n<0?'فات موعده':when(n)}</span>`:''}${v.time?`<span>${E(tfmt(v.time))}</span>`:''}${v.place?`<span>${E(v.place)}</span>`:''}${v.notes?`<span>${E(v.notes)}</span>`:''}</div>${arr(v.chapters).length?`<div class="ch">الفصول ${v.chapters.map(c=>`<button data-a="ch" data-c="${E(c)}" aria-pressed="${st.includes(c)}" aria-label="ذاكرت الفصل ${E(c)}">${E(c)}</button>`).join('')}</div>`:''}${exl(v)}${arr(v.qs).length?`<button class="qb" data-a="qs" aria-expanded="${shownQ.has(id)}">${shownQ.has(id)?'إخفاء':'عرض'} نوع الأسئلة</button>`:''}</div><button class="ck" data-a="done" aria-pressed="${!!v.done}" aria-label="تم"></button>${shownQ.has(id)?qsl(v):''}</div>`}
+const chSt=(v,c)=>arr(v.studied).includes(c)?'done':arr(v.partial).includes(c)?'part':'';
+const CHL={'':'لم أبدأ','part':'مذاكرة جزئية','done':'تمت المذاكرة'};
+function row([id,v]){const n=valid(v.date)?num(v.date)-today():null;
+ return`<div class="it${v.done?' done':''}" data-id="${E(id)}">${leaf(v.date)}<div><button class="nm" data-a="edit">${E(v.name)}</button><div class="meta">${v.postponed?'<span class="tag">مؤجل</span>':''}${!v.done&&!v.postponed&&n!=null?`<span class="${n>=0&&n<8?'soon':''}">${n<0?'فات موعده':when(n)}</span>`:''}${v.time?`<span>${E(tfmt(v.time))}</span>`:''}${v.place?`<span>${E(v.place)}</span>`:''}${v.notes?`<span>${E(v.notes)}</span>`:''}</div>${arr(v.chapters).length?`<div class="ch">الفصول ${v.chapters.map(c=>{const s=chSt(v,c);return`<button data-a="ch" data-c="${E(c)}" data-s="${s}" aria-pressed="${s=='done'}" aria-label="الفصل ${E(c)}: ${CHL[s]}">${E(c)}</button>`}).join('')}<small>اضغط: لم أبدأ ← جزئي (منقّط) ← تم</small></div>`:''}${exl(v)}${arr(v.qs).length?`<button class="qb" data-a="qs" aria-expanded="${shownQ.has(id)}">${shownQ.has(id)?'إخفاء':'عرض'} نوع الأسئلة</button>`:''}</div><button class="ck" data-a="done" aria-pressed="${!!v.done}" aria-label="تم"></button>${shownQ.has(id)?qsl(v):''}</div>`}
 function render(){
  const T=Object.entries(terms).sort((a,b)=>b[1].year-a[1].year||b[1].n-a[1].n);
  if(!terms[cur])cur=terms[ls('term')]?ls('term'):T[0]?.[0]||null;
@@ -249,7 +253,7 @@ const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 $('fi').onsubmit=e=>{e.preventDefault();const name=$('nm').value.trim();if(!name)return;
  const part=['gd','gm','hd','hm'].some(x=>$(x).value);if(part&&date==null){$('day').textContent='كمّل اليوم والشهر والسنة';$('day').classList.add('warn');$('day').scrollIntoView({block:'center'});return}
  const old=ed&&items[ed]||{},c=[...chs].sort((a,b)=>a-b);
- put(ed||nid(),{...old,term:old.term||cur,name,section:$('sec').value,date:date==null?'':iso(date),time:$('tm').value,place:$('pl').value.trim(),notes:$('nt').value.trim(),postponed:$('pp').checked,chapters:c,excluded:[...exs].sort((a,b)=>a-b),exText:$('xt').value.trim(),qs:Q.filter(x=>x.t.trim()).map(x=>({t:x.t.trim(),m:Math.max(0,parseFloat(x.m)||0),note:x.note.trim()})),studied:arr(old.studied).filter(x=>chs.has(x)),done:!!old.done});$('di').close()};
+ put(ed||nid(),{...old,term:old.term||cur,name,section:$('sec').value,date:date==null?'':iso(date),time:$('tm').value,place:$('pl').value.trim(),notes:$('nt').value.trim(),postponed:$('pp').checked,chapters:c,excluded:[...exs].sort((a,b)=>a-b),exText:$('xt').value.trim(),qs:Q.filter(x=>x.t.trim()).map(x=>({t:x.t.trim(),m:Math.max(0,parseFloat(x.m)||0),note:x.note.trim()})),studied:arr(old.studied).filter(x=>chs.has(x)),partial:arr(old.partial).filter(x=>chs.has(x)&&!arr(old.studied).includes(x)),done:!!old.done});$('di').close()};
 $('ft').onsubmit=e=>{e.preventDefault();const y=+$('ty').value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632),n=+$('tn').value;
  if(!(y>=1441&&y<=1468)){$('ty').setCustomValidity('اكتب سنة هجرية مثل 1448');$('ty').reportValidity();return}
  const id=`t${y}-${n}`;if(!terms[id]){terms[id]={year:y,n};save('terms/'+id,terms[id])}cur=id;ls('term',id);$('dt').close();render()};
@@ -261,7 +265,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  if(a=='edit')open(id);
  if(a=='qs'){shownQ.has(id)?shownQ.delete(id):shownQ.add(id);render();document.querySelector(`[data-id="${CSS.escape(id)}"] .qb`)?.focus({preventScroll:true})}
  if(a=='done')put(id,{...v,done:!v.done});
- if(a=='ch'){const c=+b.dataset.c,s=arr(v.studied);put(id,{...v,studied:s.includes(c)?s.filter(x=>x!=c):[...s,c]})}
+ if(a=='ch'){const c=+b.dataset.c,s=chSt(v,c),nx=s==''?'part':s=='part'?'done':'';put(id,{...v,studied:arr(v.studied).filter(x=>x!=c).concat(nx=='done'?[c]:[]),partial:arr(v.partial).filter(x=>x!=c).concat(nx=='part'?[c]:[])})}
  if(a=='fch'||a=='fex'){const c=+b.dataset.c,[A,B]=a=='fch'?[chs,exs]:[exs,chs];if(A.has(c))A.delete(c);else{A.add(c);B.delete(c)}
   for(const[w,S]of[['chs',chs],['exs',exs]])$(w).querySelector(`[data-c="${c}"]`)?.setAttribute('aria-pressed',S.has(c))}
  if(a=='qadd'){const t=b.dataset.t,i=t?Q.findIndex(x=>x.t==t):-1;i<0?Q.push({t,m:'',note:''}):Q.splice(i,1);qrows();if(!t)$('qn'+(Q.length-1)).focus()}
