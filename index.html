@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>جدول الدراسة</title>
+<meta name="claude:search" content="جدول دراسة جامعي بالعربية: تضيف السنة والفصل الدراسي، ثم مواعيد الاختبارات الشهرية وأعمال السنة والنهائي. كل موعد يظهر كورقة تقويم بالهجري والميلادي مع تحويل تلقائي بينهما، والساعة والمكان وفصول المذاكرة والفصول المحذوفة ونوع الأسئلة ودرجاتها. Arabic study planner and exam schedule with Hijri and Gregorian dates, crimson tear-off calendar look.">
+<link rel="stylesheet" href="fonts.css"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="جدول الدراسة"><meta name="theme-color" content="#a5142f"><meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1015);--ink:light-dark(#24121a,#f8ecef);--mut:light-dark(#6b5560,#c3a9b3);--line:light-dark(#ead9de,#43303a);--soft:light-dark(#fbeff2,#291a21);--red:light-dark(#a5142f,#8d1229);--redt:light-dark(#a5142f,#ff96a8);--teal:light-dark(#0b7a75,#5fd6cd);--paper:light-dark(#fff,#fdf3f5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,.n{font-family:Alexandria,"IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.2;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.w{max-width:860px;margin:auto;padding-inline:16px}
+[hidden]{display:none!important}
+.btn{background:var(--red);color:#fff;border-radius:12px;padding:8px 20px;font-weight:600}
+.ghost{border:1.5px solid var(--line);border-radius:12px;padding:8px 16px;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--red);color:#fff;padding-block:calc(22px + env(safe-area-inset-top)) 28px}
+.bk{margin-top:36px;padding-top:18px;border-top:1.5px solid var(--line)}.bk p{margin:0 0 12px;color:var(--mut);font-size:15px}
+header h1{font-size:32px;font-weight:800}
+.hero{display:grid;grid-template-columns:132px minmax(0,1fr);gap:20px;align-items:center;margin-top:18px}
+.big{background:#fff;color:#24121a;border-radius:14px;overflow:hidden;text-align:center;box-shadow:0 8px 0 #6f0c1f}
+.big b{display:block;background:#24121a;color:#fff;padding:5px;font-weight:600}
+.big .n{font-size:60px;font-weight:800;line-height:1.1;padding-top:8px}
+.big span{display:block;font-size:14px;font-weight:600}
+.big i{display:block;font-style:normal;font-size:14px;margin:7px 10px 0;padding:6px 0 9px;border-top:1.5px dashed #d8b9c1;color:#a5142f;font-weight:600}
+.hero h2{font-size:24px;font-weight:700;overflow-wrap:anywhere}.hero p{margin:6px 0 0}
+.hero .left{font-size:17px;font-weight:600}
+header .btn{background:#fff;color:#a5142f;margin-top:12px}
+</style>
+<header><div class="w"><h1>جدول الدراسة</h1><div class="hero" id="hero"></div></div></header>
+<style>
+#terms{display:flex;gap:8px;overflow-x:auto;padding-block:18px 6px;scrollbar-width:none}#terms::-webkit-scrollbar{display:none}
+#terms button{flex:none;border:1.5px solid var(--line);border-radius:12px;padding:6px 16px;font-weight:600}
+#terms button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.th{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px 4px}
+.th h2{font-size:30px;font-weight:800}.th p{margin:2px 0 0;color:var(--mut)}
+.th button,.lnk{color:var(--redt);font-weight:600;padding-inline:8px}
+details{border-top:1.5px solid var(--line)}
+summary{display:flex;align-items:center;gap:10px;min-height:60px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary h3{font-size:20px;font-weight:700}
+summary::before{content:"";width:9px;height:9px;border:solid var(--mut);border-width:0 0 2.5px 2.5px;transform:rotate(45deg);margin-inline:3px 4px;flex:none}
+details[open]>summary::before{transform:rotate(-45deg)}
+summary small{color:var(--mut);font-size:14px}
+.add{margin-inline-start:auto;color:var(--redt);font-weight:600;padding-inline:12px;background:var(--soft);border-radius:12px;flex:none}
+.it{display:grid;grid-template-columns:82px minmax(0,1fr) 44px;gap:14px;align-items:start;padding-block:14px;border-top:1px solid var(--line)}
+.leaf{border:1.5px solid var(--line);border-radius:11px;overflow:hidden;text-align:center;background:var(--paper);color:#24121a;font-size:13px;line-height:1.35}
+.leaf b{display:block;background:#a5142f;color:#fff;font-weight:600;padding:2px}
+.leaf .n{font-size:29px;font-weight:800;padding-top:4px}
+.leaf i{display:block;font-style:normal;color:#a5142f;font-weight:600;border-top:1.5px dashed #d8b9c1;margin:4px 5px 0;padding:3px 0 5px}
+.done .leaf b{background:#6b5560}.done .leaf i{color:#6b5560}
+.nm{display:block;text-align:start;font-size:18px;font-weight:600;padding:0;min-height:32px;width:100%;overflow-wrap:anywhere}
+.done .nm{color:var(--mut)}
+.meta{display:flex;flex-wrap:wrap;gap:2px 14px;color:var(--mut);font-size:15px}
+.meta .soon{color:var(--redt);font-weight:600}.meta .tag{color:var(--teal);font-weight:600}
+.ch{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:14px;color:var(--mut)}
+.ch button{min-width:44px;border:1.5px solid var(--line);border-radius:10px;color:var(--ink);font-weight:600}
+.ch button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.ex s{border:1.5px dashed var(--mut);border-radius:10px;padding:3px 12px;font-weight:600;text-decoration-thickness:2px}
+.ex b{color:var(--redt);font-weight:600}
+.qb{margin-top:10px;border:1.5px solid var(--line);border-radius:12px;padding:6px 14px;font-weight:600;font-size:15px}
+.qs{grid-column:1/-1;background:var(--soft);border-radius:14px;padding:12px 14px}
+.qs h4{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between}
+.q{display:grid;grid-template-columns:104px minmax(0,1fr) 76px;gap:10px;align-items:center;font-size:15px;padding-block:4px}
+.q>b{font-weight:600;overflow-wrap:anywhere}.q>span{font-weight:600;text-align:end}
+.q i{display:block;height:12px;border-radius:6px;background:var(--teal)}
+.q small{grid-column:1/-1;color:var(--mut);font-size:14px;margin-top:-5px}
+.ck{width:44px;height:44px;display:grid;place-items:center}
+.ck::before{content:"";width:28px;height:28px;border-radius:50%;border:2px solid var(--mut)}
+.ck[aria-pressed=true]::before{content:"✓";background:var(--teal);border-color:var(--teal);color:var(--bg);display:grid;place-items:center;font-weight:700;line-height:1}
+.no{color:var(--mut);margin:0;padding:0 0 18px}
+#empty{padding-block:36px;text-align:center}#empty h2{font-size:24px;margin-bottom:8px}
+</style>
+<main class="w" style="padding-bottom:90px">
+<nav id="terms" aria-label="السنوات والفصول"></nav>
+<p id="msg" class="no" role="status">جاري فتح جدولك…</p>
+<div id="view"></div>
+<div id="empty" hidden><h2>ابدأ بسنة جديدة</h2><p>اكتب السنة والفصل، وتجهز لك أقسام الاختبارات وأعمال السنة والنهائي.</p><button class="btn" data-a="term">أضف سنة</button></div>
+<section class="bk"><p id="off" role="status">مواعيدك محفوظة على هذا الجهاز فقط. احفظ نسخة احتياطية بعد كل تعديل مهم.</p><div class="acts"><button class="ghost" id="exp">حفظ نسخة احتياطية</button><button class="ghost" id="imp">استيراد نسخة</button><input type="file" id="file" accept=".json,application/json" hidden></div></section>
+</main>
+<style>
+dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);width:min(560px,calc(100vw - 20px));max-height:92dvh;padding:20px 18px;overflow-y:auto}
+dialog::backdrop{background:#1a0a10b0}
+dialog h2{font-size:22px;margin-bottom:14px}
+label,fieldset{display:block;margin:0 0 14px;font-weight:600;border:0;padding:0}legend{padding:0}
+dialog input:not([type=checkbox]),select,textarea{display:block;width:100%;min-height:46px;margin-top:5px;border:1.5px solid var(--line);border-radius:11px;background:var(--soft);padding:8px 10px;font-weight:400}
+textarea{resize:vertical;line-height:1.5}
+.g3{display:grid;grid-template-columns:1fr 1.5fr 1.2fr;gap:8px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{font-size:14px;color:var(--mut);margin:-6px 0 14px;font-weight:400}.warn{color:var(--redt);font-weight:600}
+.day{font-weight:600;color:var(--teal);margin:-4px 0 14px;min-height:25px}
+.ok{display:flex;align-items:center;gap:10px;min-height:44px}.ok input{width:22px;height:22px;accent-color:var(--teal)}
+.acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.acts .lnk{margin-inline-start:auto}
+#qt button{padding-inline:12px}
+.qr{display:grid;grid-template-columns:minmax(0,1fr) 84px 44px;gap:8px;margin-top:10px;align-items:end}
+.qr input{margin:0!important}.qr input:last-of-type{grid-column:1/-1}.qr button{font-size:24px;color:var(--redt);order:0}
+.qr{border-inline-start:0;border-bottom:1px solid var(--line);padding-bottom:10px}
+#toast{position:fixed;inset-inline:16px;bottom:18px;max-width:440px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;z-index:5}
+#toast button{font-weight:700;text-decoration:underline}
+</style>
+<dialog id="dm" aria-labelledby="dmh"><h2 id="dmh">استبدال الجدول؟</h2><p id="dmp"></p><div class="acts"><button class="btn" id="yes">استبدل</button><button class="ghost" data-a="close">إلغاء</button></div></dialog>
+<dialog id="di" aria-labelledby="dh"><form id="fi"><h2 id="dh"></h2>
+<label id="qw" for="q">اكتبها بسطر واحد مثل ملاحظاتك (اختياري)<textarea id="q" rows="2" placeholder="كويز إدارة العمليات 29/09/2026 الساعة 10 ص قاعة 12 الفصل 1-2"></textarea></label>
+<p id="qh" class="hint">تتعبّى الخانات تحت تلقائيًا.</p>
+<label for="nm">المادة أو الاسم<input id="nm" required maxlength="120"></label>
+<label for="sec">القسم<select id="sec"></select></label>
+<fieldset><legend>التاريخ بالميلادي</legend><div class="g3"><select id="gd" aria-label="اليوم الميلادي"></select><select id="gm" aria-label="الشهر الميلادي"></select><select id="gy" aria-label="السنة الميلادية"></select></div></fieldset>
+<fieldset><legend>التاريخ بالهجري</legend><div class="g3"><select id="hd" aria-label="اليوم الهجري"></select><select id="hm" aria-label="الشهر الهجري"></select><select id="hy" aria-label="السنة الهجرية"></select></div></fieldset>
+<p class="day" id="day" aria-live="polite"></p>
+<div class="g2"><label for="tm">الساعة<input id="tm" type="time"></label><label for="pl">المكان<input id="pl" maxlength="80" placeholder="قاعة 12"></label></div>
+<fieldset><legend>فصول المذاكرة</legend><div class="ch" id="chs"></div></fieldset>
+<fieldset><legend>المحذوف (ما تذاكره)</legend><div class="ch" id="exs"></div><input id="xt" maxlength="120" aria-label="أجزاء محذوفة" placeholder="أجزاء محذوفة، مثل: 5.3 إلى 7.2"></fieldset>
+<fieldset><legend>نوع الأسئلة</legend><div class="ch" id="qt"></div><div id="qrs"></div></fieldset>
+<label for="nt">ملاحظات الدكتور<input id="nt" maxlength="300"></label>
+<label class="ok"><input type="checkbox" id="pp">مؤجل</label>
+<div class="acts"><button class="btn">حفظ</button><button type="button" class="ghost" data-a="close">إلغاء</button><button type="button" class="lnk" id="del" data-a="del">حذف</button></div></form></dialog>
+<dialog id="dt" aria-labelledby="dth"><form id="ft"><h2 id="dth">سنة أو فصل جديد</h2>
+<div class="g2"><label for="ty">السنة الهجرية<input id="ty" inputmode="numeric" required></label><label for="tn">الفصل<select id="tn"><option value="1">الأول</option><option value="2">الثاني</option><option value="3">الصيفي</option></select></label></div>
+<div class="acts"><button class="btn">إضافة</button><button type="button" class="ghost" data-a="close">إلغاء</button></div></form></dialog>
+<dialog id="dx" aria-labelledby="dxh"><h2 id="dxh"></h2><p id="dxp"></p><div class="acts"><button class="btn" data-a="killterm">احذف الفصل</button><button class="ghost" data-a="close">إلغاء</button></div></dialog>
+<div id="toast" role="status" hidden><span></span><button></button></div>
+<script>
+{ // On-device store with the small part of the database interface that the page uses.
+const KEY='study-schedule-v1',subs={},blank=()=>({terms:{},items:{}});
+const read=()=>{const t=localStorage.getItem(KEY);return t?JSON.parse(t):blank()};
+const emit=d=>{for(const c in subs)subs[c]({docs:Object.entries(d[c]).map(([id,v])=>({id,data:()=>v}))})};
+const write=d=>{localStorage.setItem(KEY,JSON.stringify(d));emit(d)};
+const store={collection:c=>({onSnapshot:f=>{subs[c]=f;const d=read();f({docs:Object.entries(d[c]).map(([id,v])=>({id,data:()=>v}))})}}),
+ doc:p=>{const[c,i]=p.split('/');return{set:async v=>{const d=read();d[c][i]=v;write(d)},delete:async()=>{const d=read();delete d[c][i];write(d)}}}};
+window.claude={use:async()=>store};
+addEventListener('storage',e=>{if(e.key===KEY)emit(read())});
+navigator.storage?.persist?.().catch(()=>{});
+const $=i=>document.getElementById(i),say=t=>$('off').textContent=t;let next;
+$('exp').onclick=async()=>{const name='study-backup-'+new Date().toLocaleDateString('en-CA')+'.json',f=new File([JSON.stringify(read())],name,{type:'application/json'});
+ try{if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click()}say('جهزت النسخة. احفظها في الملفات.')}catch(e){if(e.name!='AbortError')say('ما قدرت أحفظ النسخة. حاول مرة ثانية.')}};
+$('imp').onclick=()=>$('file').click();
+const obj=x=>x&&typeof x=='object'&&!Array.isArray(x);
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const d=JSON.parse(await f.text());if(!obj(d)||!obj(d.terms)||!obj(d.items)||![...Object.values(d.terms),...Object.values(d.items)].every(obj)||!Object.values(d.items).every(x=>typeof x.name=='string'&&typeof x.term=='string'))throw 0;next={terms:d.terms,items:d.items}}catch{return say('هذا الملف ليس نسخة من جدول الدراسة.')}
+ const go=()=>{try{write(next);say('تم الاستيراد: '+Object.keys(next.items).length+' موعدًا.')}catch{say('ما انحفظت النسخة على الجهاز.')}};
+ const n=Object.keys(read().items).length;if(!n)return go();$('dmp').textContent='عندك '+n+' موعدًا على هذا الجهاز، وبتحل محلها '+Object.keys(next.items).length+' من الملف.';$('yes').onclick=()=>{$('dm').close();go()};$('dm').showModal()};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const SEC=[['m1','اختبار شهري 1'],['m2','اختبار شهري 2'],['work','أعمال السنة'],['final','الاختبار النهائي']];
+const TN={1:'الفصل الأول',2:'الفصل الثاني',3:'الفصل الصيفي'};
+const WD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const GM=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const HM=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+const DAY=864e5,hf=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'});
+// All dates are counted as whole UTC days so time zones never shift them.
+const num=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/DAY};
+const iso=n=>new Date(n*DAY).toISOString().slice(0,10);
+const toH=n=>{const o={};for(const p of hf.formatToParts(n*DAY))o[p.type]=parseInt(p.value);return[o.year,o.month,o.day]};
+const fromH=(y,m,d)=>{const e=Math.round((y-1)*354.367+(m-1)*29.53+d-492149);for(let k=-6;k<7;k++){const h=toH(e+k);if(h[0]==y&&h[1]==m&&h[2]==d)return e+k}return null};
+const fromG=(y,m,d)=>{const n=Date.UTC(y,m-1,d)/DAY;return new Date(n*DAY).getUTCDate()==d&&m<13&&m>0?n:null};
+const today=()=>{const t=new Date;return Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/DAY};
+const valid=s=>typeof s=='string'&&/^\d{4}-\d\d-\d\d$/.test(s);
+const wd=n=>WD[new Date(n*DAY).getUTCDay()];
+const when=k=>k==0?'اليوم':k==1?'بكرة':k==2?'بعد يومين':k<11?`بعد ${k} أيام`:`بعد ${k} يومًا`;
+const tfmt=t=>{const[h,m]=t.split(':').map(Number);return`${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'ص':'م'}`};
+const cnt=n=>n==1?'موعد واحد':n==2?'موعدان':n<11?n+' مواعيد':n+' موعدًا';
+let db=null,terms={},items={},cur=null,ed=null,shown=null,chs=new Set,exs=new Set,shownQ=new Set,Q=[],loaded=0,undoFn=null,tt;
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
+const toast=(t,b,f)=>{clearTimeout(tt);$('toast').hidden=false;$('toast').children[0].textContent=t;const x=$('toast').children[1];x.hidden=!b;x.textContent=b||'';undoFn=f;tt=setTimeout(()=>$('toast').hidden=true,6000)};
+const chain={};
+const save=(path,v)=>{if(!db)return toast('التغيير لن يُحفظ: الحفظ غير متاح الآن');
+ const p=chain[path]=(chain[path]||Promise.resolve()).then(()=>v?db.doc(path).set(v):db.doc(path).delete());
+ p.catch(()=>toast('ما انحفظ التغيير. مساحة المتصفح ممكن تكون ممتلئة'));chain[path]=p.catch(()=>{})};
+const put=(id,v)=>{v?items[id]=v:delete items[id];save('items/'+id,v);render()};
+const arr=x=>Array.isArray(x)?x:[];
+
+function big(n){const h=toH(n),g=new Date(n*DAY);return`<div class="big"><b>${wd(n)}</b><div class="n">${g.getUTCDate()}</div><span>${GM[g.getUTCMonth()]} ${g.getUTCFullYear()}</span><i>${h[2]} ${HM[h[1]-1]} ${h[0]}</i></div>`}
+function leaf(d){if(!valid(d))return'<div class="leaf"><b>التاريخ</b><div class="n">؟</div><i>غير محدد</i></div>';
+ const n=num(d),h=toH(n),g=new Date(n*DAY);return`<div class="leaf"><b>${wd(n)}</b><div class="n">${g.getUTCDate()}</div>${GM[g.getUTCMonth()]}<br>${g.getUTCFullYear()}<i>${h[2]} ${HM[h[1]-1]}<br>${h[0]}</i></div>`}
+function hero(){const t=today(),nx=Object.entries(items).filter(([,v])=>!v.done&&!v.postponed&&valid(v.date)&&num(v.date)>=t&&terms[v.term]).sort((a,b)=>(a[1].date+(a[1].time||'99')).localeCompare(b[1].date+(b[1].time||'99')))[0];
+ if(nx){const v=nx[1],s=(SEC.find(x=>x[0]==v.section)||[])[1];
+  $('hero').innerHTML=big(num(v.date))+`<div><p class="left">القادم ${when(num(v.date)-t)}</p><h2>${E(v.name)}</h2><p>${E([s,v.time&&tfmt(v.time),v.place].filter(Boolean).join('، '))}</p>${arr(v.chapters).length?`<p>ذاكرت ${arr(v.studied).length} من ${v.chapters.length} فصول</p>`:''}${arr(v.excluded).length?`<p>محذوف: الفصل ${v.excluded.map(E).join('، ')}</p>`:''}</div>`}
+ else $('hero').innerHTML=big(t)+`<div><h2>${loaded>1?'ما فيه موعد قادم مسجّل':'اليوم'}</h2>${loaded>1&&cur?'<button class="btn" data-a="add" data-s="final">أضف موعد النهائي</button>':''}</div>`}
+const mk=m=>m==1?'درجة':m==2?'درجتان':m>2&&m<11?m+' درجات':m+' درجة';
+const QT=['اختياري','صح وخطأ','توصيل','تعداد','مقالي','Case study','مسائل'];
+const exl=v=>arr(v.excluded).length||v.exText?`<div class="ch ex"><b>محذوف</b>${arr(v.excluded).map(c=>`<s>${E(c)}</s>`).join('')}${v.exText?`<s>${E(v.exText)}</s>`:''}</div>`:'';
+const qsl=v=>{const q=arr(v.qs);if(!q.length)return'';const mx=Math.max(...q.map(x=>+x.m||0)),sum=q.reduce((a,x)=>a+(+x.m||0),0);
+ return`<div class="qs"><h4>نوع الأسئلة${sum?`<span>${mk(sum)}</span>`:''}</h4>${q.map(x=>`<div class="q"><b>${E(x.t)}</b><div>${+x.m?`<i style="width:${+x.m/mx*100}%"></i>`:''}</div><span>${+x.m?mk(+x.m):''}</span>${x.note?`<small>${E(x.note)}</small>`:''}</div>`).join('')}</div>`};
+function row([id,v]){const n=valid(v.date)?num(v.date)-today():null,st=arr(v.studied);
+ return`<div class="it${v.done?' done':''}" data-id="${E(id)}">${leaf(v.date)}<div><button class="nm" data-a="edit">${E(v.name)}</button><div class="meta">${v.postponed?'<span class="tag">مؤجل</span>':''}${!v.done&&!v.postponed&&n!=null?`<span class="${n>=0&&n<8?'soon':''}">${n<0?'فات موعده':when(n)}</span>`:''}${v.time?`<span>${E(tfmt(v.time))}</span>`:''}${v.place?`<span>${E(v.place)}</span>`:''}${v.notes?`<span>${E(v.notes)}</span>`:''}</div>${arr(v.chapters).length?`<div class="ch">الفصول ${v.chapters.map(c=>`<button data-a="ch" data-c="${E(c)}" aria-pressed="${st.includes(c)}" aria-label="ذاكرت الفصل ${E(c)}">${E(c)}</button>`).join('')}</div>`:''}${exl(v)}${arr(v.qs).length?`<button class="qb" data-a="qs" aria-expanded="${shownQ.has(id)}">${shownQ.has(id)?'إخفاء':'عرض'} نوع الأسئلة</button>`:''}</div><button class="ck" data-a="done" aria-pressed="${!!v.done}" aria-label="تم"></button>${shownQ.has(id)?qsl(v):''}</div>`}
+function render(){
+ const T=Object.entries(terms).sort((a,b)=>b[1].year-a[1].year||b[1].n-a[1].n);
+ if(!terms[cur])cur=terms[ls('term')]?ls('term'):T[0]?.[0]||null;
+ hero();if(loaded<2)return;
+ $('msg').hidden=!!db;$('empty').hidden=!!T.length;
+ $('terms').innerHTML=T.length?[...T].reverse().map(([id,t])=>`<button data-a="pick" data-t="${E(id)}" aria-pressed="${id==cur}">${E(t.year)}، ${TN[t.n]||''}</button>`).join('')+'<button data-a="term">+ سنة أو فصل</button>':'';
+ if(cur&&cur!=shown){shown=cur;const N=$('terms'),a=N.querySelector('[aria-pressed=true]').getBoundingClientRect(),n=N.getBoundingClientRect();if(cur==T[0][0])N.scrollLeft=-N.scrollWidth;else if(a.left<n.left)N.scrollLeft+=a.left-n.left-8;else if(a.right>n.right)N.scrollLeft+=a.right-n.right+8}
+ if(!cur){$('view').innerHTML='';return}
+ const t=terms[cur],all=Object.entries(items).filter(([,v])=>v.term==cur),dn=all.filter(([,v])=>v.done).length;
+ $('view').innerHTML=`<div class="th"><div><h2>سنة ${E(t.year)}</h2><p>${TN[t.n]||''}${all.length?`، أنجزت ${dn} من ${all.length}`:''}</p></div><button data-a="askterm">حذف الفصل</button></div>`+SEC.map(([k,l])=>{const L=all.filter(([,v])=>v.section==k).sort((a,b)=>(a[1].date||'9').localeCompare(b[1].date||'9')||(a[1].time||'').localeCompare(b[1].time||''));
+  return`<details data-k="${k}" ${ls('o-'+cur+k)=='0'?'':'open'}><summary><h3>${l}</h3>${L.length?`<small>${cnt(L.length)}</small>`:''}<button class="add" data-a="add" data-s="${k}" aria-label="إضافة إلى ${l}">+ إضافة</button></summary>${L.map(row).join('')||'<p class="no">ما أضفت مواعيد هنا بعد.</p>'}</details>`}).join('')}
+
+// form
+const opts=(a,l)=>`<option value="">${l}</option>`+a.map(x=>Array.isArray(x)?`<option value="${x[0]}">${x[1]}</option>`:`<option>${x}</option>`).join('');
+const R=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+$('sec').innerHTML=SEC.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('');
+$('gd').innerHTML=opts(R(1,31),'اليوم');$('hd').innerHTML=opts(R(1,30),'اليوم');
+$('gm').innerHTML=opts(GM.map((m,i)=>[i+1,`${i+1} ${m}`]),'الشهر');$('hm').innerHTML=opts(HM.map((m,i)=>[i+1,`${i+1} ${m}`]),'الشهر');
+$('gy').innerHTML=opts(R(2020,2045),'السنة');$('hy').innerHTML=opts(R(1441,1468),'السنة');
+let date=null;
+function setDate(n,src){date=n;const D=$('day');D.classList.remove('warn');
+ if(n==null){D.textContent='';return}
+ const g=new Date(n*DAY),h=toH(n);
+ if(src!='g'){$('gd').value=g.getUTCDate();$('gm').value=g.getUTCMonth()+1;$('gy').value=g.getUTCFullYear()}
+ if(src!='h'){$('hd').value=h[2];$('hm').value=h[1];$('hy').value=h[0]}
+ D.textContent=`يوم ${wd(n)}، ${g.getUTCDate()} ${GM[g.getUTCMonth()]} ${g.getUTCFullYear()} الموافق ${h[2]} ${HM[h[1]-1]} ${h[0]}`}
+for(const k of['g','h'])for(const p of['d','m','y'])$(k+p).onchange=()=>{
+ const[y,m,d]=['y','m','d'].map(x=>+$(k+x).value),o=k=='g'?'h':'g';
+ if(!y||!m||!d){for(const x of['d','m'])$(o+x).value='';return setDate(null)}
+ const n=(k=='g'?fromG:fromH)(y,m,d);
+ if(n==null){for(const x of['d','m'])$(o+x).value='';setDate(null);$('day').textContent='هذا الشهر ما فيه يوم '+d;$('day').classList.add('warn')}else setDate(n,k)};
+function chips(){const mx=Math.max(15,...chs);$('chs').innerHTML=R(1,mx).map(c=>`<button type="button" data-a="fch" data-c="${c}" aria-pressed="${chs.has(c)}">${c}</button>`).join('');
+ $('exs').innerHTML=R(1,Math.max(15,...exs)).map(c=>`<button type="button" data-a="fex" data-c="${c}" aria-pressed="${exs.has(c)}">${c}</button>`).join('')}
+const qrows=()=>{$('qt').innerHTML=QT.map(t=>`<button type="button" data-a="qadd" data-t="${t}" aria-pressed="${Q.some(x=>x.t==t)}">${t}</button>`).join('')+'<button type="button" data-a="qadd" data-t="">+ نوع آخر</button>';
+ $('qrs').innerHTML=Q.map((x,i)=>`<div class="qr" data-i="${i}"><input id="qn${i}" data-f="t" aria-label="نوع السؤال" placeholder="نوع السؤال" maxlength="40" value="${E(x.t)}"><input id="qm${i}" data-f="m" inputmode="decimal" aria-label="الدرجات" placeholder="درجات" maxlength="5" value="${E(x.m||'')}"><button type="button" data-a="qdel" aria-label="إزالة">×</button><input id="qo${i}" data-f="note" aria-label="ملاحظة على السؤال" placeholder="ملاحظة (اختياري)" maxlength="160" value="${E(x.note)}"></div>`).join('')};
+$('qrs').oninput=e=>{const f=e.target.dataset.f;Q[e.target.closest('.qr').dataset.i][f]=f=='m'?e.target.value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace('٫','.'):e.target.value};
+function parse(s){
+ s=s.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632);const o={};let w='';
+ const cut=(r,f)=>{const m=s.match(r);if(m&&f(m)!==false)s=s.replace(m[0],' ')};
+ cut(/(\d{1,4})\s*[\/.\-]\s*(\d{1,2})\s*[\/.\-]\s*(\d{1,4})(?!\d)\s*(هـ|ه|م)?(?=\s|$)/,m=>{let a=+m[1],b=+m[2],c=+m[3];if(a>31)[a,c]=[c,a];if(c<1300)return false;o.date=c<1700?fromH(c,b,a):fromG(c,b,a);if(o.date==null){delete o.date;w='التاريخ المكتوب غير صحيح'}});
+ cut(/(?:ال)?ساعة\s*(\d{1,2})(?::(\d{2}))?\s*(صباحا|مساء|ص|م)?(?=\s|$)/,m=>{let h=+m[1];if(h>23||+(m[2]||0)>59)return false;if(m[3]){h=h%12+(/^م/.test(m[3])?12:0)}else if(h<7)h+=12;o.time=String(h).padStart(2,'0')+':'+(m[2]||'00')});
+ const ns=k=>m=>{const a=m[1].match(/\d+/g).map(Number);if(a.some(x=>x<1||x>40))return false;o[k]=a.length==2&&/-|لى/.test(m[1])&&a[1]>a[0]?R(a[0],a[1]):a};
+ cut(/(?:المحذوف|محذوف|بدون|ما عدا)\s*(?:الفصول|الفصل|فصول|فصل|شابتر)?\s*(\d+(?:\s*(?:-|,|،|و|الى|إلى)\s*\d+)*)/,ns('ex'));
+ cut(/(?:الفصول|الفصل|فصول|فصل|شابتر)\s*(\d+(?:\s*(?:-|,|،|و|الى|إلى)\s*\d+)*)/,ns('ch'));
+ cut(/(?:قاعة|القاعة|معمل|المعمل|مبنى)\s+\S+/,m=>{o.place=m[0]});
+ cut(/(?:يوم\s+)?(الاحد|الأحد|الاثنين|الإثنين|الثلاثاء|الاربعاء|الأربعاء|الخميس|الجمعة|السبت)/,m=>{const f=x=>x.replace(/[أإ]/g,'ا');if(o.date!=null&&f(wd(o.date))!=f(m[1]))w=`انتبه: كتبت ${m[1]}، والتاريخ يوافق ${wd(o.date)}`});
+ if(/مؤجل/.test(s)){o.pp=true;s=s.replace(/\(?\s*مؤجل\s*\)?/,' ')}
+ o.name=s.replace(/\s+/g,' ').trim();return[o,w]}
+$('q').oninput=()=>{const[o,w]=parse($('q').value);$('nm').value=o.name;if(o.date!=null)setDate(o.date);if(o.time)$('tm').value=o.time;if(o.place)$('pl').value=o.place;if(o.ch||o.ex){if(o.ex)exs=new Set(o.ex);if(o.ch)chs=new Set(o.ch);for(const c of exs)chs.delete(c);chips()}if(o.pp)$('pp').checked=true;$('qh').textContent=w||'تتعبّى الخانات تحت تلقائيًا.';$('qh').classList.toggle('warn',!!w)};
+function open(id,sec){ed=id;const v=id?items[id]:{};$('fi').reset();$('dh').textContent=id?'تعديل الموعد':'موعد جديد';$('qw').hidden=$('qh').hidden=!!id;$('qh').textContent='تتعبّى الخانات تحت تلقائيًا.';$('qh').classList.remove('warn');$('del').hidden=!id;
+ $('nm').value=v.name||'';$('sec').value=v.section||sec;$('tm').value=v.time||'';$('pl').value=v.place||'';$('nt').value=v.notes||'';$('pp').checked=!!v.postponed;$('xt').value=v.exText||'';chs=new Set(arr(v.chapters));exs=new Set(arr(v.excluded));chips();Q=arr(v.qs).map(x=>({t:'',m:'',note:'',...x}));qrows();
+ for(const x of['gd','gm','hd','hm'])$(x).value='';$('gy').value=new Date().getFullYear();$('hy').value=terms[cur].year;setDate(valid(v.date)?num(v.date):null);$('di').showModal();$('di').scrollTop=0}
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+$('fi').onsubmit=e=>{e.preventDefault();const name=$('nm').value.trim();if(!name)return;
+ const part=['gd','gm','hd','hm'].some(x=>$(x).value);if(part&&date==null){$('day').textContent='كمّل اليوم والشهر والسنة';$('day').classList.add('warn');$('day').scrollIntoView({block:'center'});return}
+ const old=ed&&items[ed]||{},c=[...chs].sort((a,b)=>a-b);
+ put(ed||nid(),{...old,term:old.term||cur,name,section:$('sec').value,date:date==null?'':iso(date),time:$('tm').value,place:$('pl').value.trim(),notes:$('nt').value.trim(),postponed:$('pp').checked,chapters:c,excluded:[...exs].sort((a,b)=>a-b),exText:$('xt').value.trim(),qs:Q.filter(x=>x.t.trim()).map(x=>({t:x.t.trim(),m:Math.max(0,parseFloat(x.m)||0),note:x.note.trim()})),studied:arr(old.studied).filter(x=>chs.has(x)),done:!!old.done});$('di').close()};
+$('ft').onsubmit=e=>{e.preventDefault();const y=+$('ty').value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632),n=+$('tn').value;
+ if(!(y>=1441&&y<=1468)){$('ty').setCustomValidity('اكتب سنة هجرية مثل 1448');$('ty').reportValidity();return}
+ const id=`t${y}-${n}`;if(!terms[id]){terms[id]={year:y,n};save('terms/'+id,terms[id])}cur=id;ls('term',id);$('dt').close();render()};
+$('ty').oninput=()=>$('ty').setCustomValidity('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.closest('.it')?.dataset.id,v=items[id];
+ if(b.closest('summary'))e.preventDefault();
+ if(a=='close')b.closest('dialog').close();
+ if(a=='add')open(null,b.dataset.s);
+ if(a=='edit')open(id);
+ if(a=='qs'){shownQ.has(id)?shownQ.delete(id):shownQ.add(id);render();document.querySelector(`[data-id="${CSS.escape(id)}"] .qb`)?.focus({preventScroll:true})}
+ if(a=='done')put(id,{...v,done:!v.done});
+ if(a=='ch'){const c=+b.dataset.c,s=arr(v.studied);put(id,{...v,studied:s.includes(c)?s.filter(x=>x!=c):[...s,c]})}
+ if(a=='fch'||a=='fex'){const c=+b.dataset.c,[A,B]=a=='fch'?[chs,exs]:[exs,chs];if(A.has(c))A.delete(c);else{A.add(c);B.delete(c)}
+  for(const[w,S]of[['chs',chs],['exs',exs]])$(w).querySelector(`[data-c="${c}"]`)?.setAttribute('aria-pressed',S.has(c))}
+ if(a=='qadd'){const t=b.dataset.t,i=t?Q.findIndex(x=>x.t==t):-1;i<0?Q.push({t,m:'',note:''}):Q.splice(i,1);qrows();if(!t)$('qn'+(Q.length-1)).focus()}
+ if(a=='qdel'){Q.splice(b.closest('.qr').dataset.i,1);qrows()}
+ if(a=='del'){const i=ed,o=items[i];$('di').close();put(i,null);toast('انحذف الموعد','تراجع',()=>put(i,o))}
+ if(a=='pick'){cur=b.dataset.t;ls('term',cur);render()}
+ if(a=='term'){$('ft').reset();$('ty').value=toH(today())[0];$('dt').showModal()}
+ if(a=='askterm'){const t=terms[cur],n=Object.values(items).filter(x=>x.term==cur).length;$('dxh').textContent=`حذف ${TN[t.n]} من سنة ${t.year}؟`;$('dxp').textContent=n?`ينحذف معه ${cnt(n)}.`:'ما فيه مواعيد.';$('dx').showModal()}
+ if(a=='killterm'){const i=cur,t=terms[i],L=Object.entries(items).filter(([,x])=>x.term==i);$('dx').close();for(const[k]of L){delete items[k];save('items/'+k,null)}delete terms[i];save('terms/'+i,null);cur=null;render();
+  toast('انحذف الفصل','تراجع',()=>{terms[i]=t;save('terms/'+i,t);cur=i;for(const[k,x]of L){items[k]=x;save('items/'+k,x)}render()})}});
+$('toast').children[1].onclick=()=>{$('toast').hidden=true;undoFn?.()};
+document.addEventListener('toggle',e=>{if(e.target.dataset?.k)ls('o-'+cur+e.target.dataset.k,e.target.open?'1':'0')},true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+render();
+const fail=()=>{$('msg').hidden=false;$('msg').textContent='تعذّر فتح جدولك المحفوظ على هذا الجهاز. أغلق التطبيق وافتحه من جديد.'};
+const timer=setTimeout(fail,10000);
+(async()=>{db=await window.claude?.use?.('db')||null;if(!db){clearTimeout(timer);return fail()}
+ const got=new Set,sub=(c,f)=>db.collection(c).onSnapshot(s=>{const o={};for(const d of s.docs)o[d.id]=d.data();f(o);got.add(c);loaded=got.size;if(loaded>1)clearTimeout(timer);render()},()=>{clearTimeout(timer);fail()});
+ sub('terms',o=>terms=o);sub('items',o=>items=o)})().catch(fail);
+}
+</script></body></html>
