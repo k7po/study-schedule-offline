@@ -23,6 +23,7 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 <style>
 header{background:var(--red);color:#fff;padding-block:calc(22px + env(safe-area-inset-top)) 28px}
 .bk{margin-top:36px;padding-top:18px;border-top:1.5px solid var(--line)}.bk p{margin:0 0 12px;color:var(--mut);font-size:15px}
+#lgf input{display:block;width:100%;margin:10px 0;padding:12px;font:inherit;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);box-sizing:border-box}
 header h1{font-size:32px;font-weight:800}
 .hero{display:grid;grid-template-columns:132px minmax(0,1fr);gap:20px;align-items:center;margin-top:18px}
 .big{background:#fff;color:#24121a;border-radius:14px;overflow:hidden;text-align:center;box-shadow:0 8px 0 #6f0c1f}
@@ -85,7 +86,7 @@ summary small{color:var(--mut);font-size:14px}
 <p id="msg" class="no" role="status">جاري فتح جدولك…</p>
 <div id="view"></div>
 <div id="empty" hidden><h2>ابدأ بسنة جديدة</h2><p>اكتب السنة والفصل، وتجهز لك أقسام الاختبارات وأعمال السنة والنهائي.</p><button class="btn" data-a="term">أضف سنة</button></div>
-<section class="bk"><p id="off" role="status">مواعيدك محفوظة على هذا الجهاز فقط. احفظ نسخة احتياطية بعد كل تعديل مهم.</p><div class="acts"><button class="ghost" id="exp">حفظ نسخة احتياطية</button><button class="ghost" id="imp">استيراد نسخة</button><input type="file" id="file" accept=".json,application/json" hidden></div></section>
+<section class="bk"><p id="off" role="status">مواعيدك تتزامن بين أجهزتك المسجّلة بنفس الحساب، وتشتغل بدون نت.</p><div class="acts"><button class="ghost" id="exp">حفظ نسخة احتياطية</button><button class="ghost" id="imp">استيراد نسخة</button><button class="ghost" id="out">تسجيل الخروج</button><input type="file" id="file" accept=".json,application/json" hidden></div></section>
 </main>
 <style>
 dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);width:min(560px,calc(100vw - 20px));max-height:92dvh;padding:20px 18px;overflow-y:auto}
@@ -107,6 +108,7 @@ textarea{resize:vertical;line-height:1.5}
 #toast button{font-weight:700;text-decoration:underline}
 </style>
 <dialog id="dm" aria-labelledby="dmh"><h2 id="dmh">استبدال الجدول؟</h2><p id="dmp"></p><div class="acts"><button class="btn" id="yes">استبدل</button><button class="ghost" data-a="close">إلغاء</button></div></dialog>
+<dialog id="lg" aria-labelledby="lgh"><h2 id="lgh">سجّل الدخول</h2><p>ادخل بالإيميل وكلمة المرور اللي أنشأتها في Firebase.</p><form id="lgf"><input id="le" type="email" placeholder="الإيميل" autocomplete="username" required dir="ltr"><input id="lp" type="password" placeholder="كلمة المرور" autocomplete="current-password" required dir="ltr"><p id="lerr" role="alert" style="color:var(--redt)"></p><div class="acts"><button class="btn" id="lgb" type="submit">دخول</button></div></form></dialog>
 <dialog id="di" aria-labelledby="dh"><form id="fi"><h2 id="dh"></h2>
 <label id="qw" for="q">اكتبها بسطر واحد مثل ملاحظاتك (اختياري)<textarea id="q" rows="2" placeholder="كويز إدارة العمليات 29/09/2026 الساعة 10 ص قاعة 12 الفصل 1-2"></textarea></label>
 <p id="qh" class="hint">تتعبّى الخانات تحت تلقائيًا.</p>
@@ -127,26 +129,33 @@ textarea{resize:vertical;line-height:1.5}
 <div class="acts"><button class="btn">إضافة</button><button type="button" class="ghost" data-a="close">إلغاء</button></div></form></dialog>
 <dialog id="dx" aria-labelledby="dxh"><h2 id="dxh"></h2><p id="dxp"></p><div class="acts"><button class="btn" data-a="killterm">احذف الفصل</button><button class="ghost" data-a="close">إلغاء</button></div></dialog>
 <div id="toast" role="status" hidden><span></span><button></button></div>
+<script src="fb.js"></script>
 <script>
-{ // On-device store with the small part of the database interface that the page uses.
-const KEY='study-schedule-v1',subs={},blank=()=>({terms:{},items:{}});
-const read=()=>{const t=localStorage.getItem(KEY);return t?JSON.parse(t):blank()};
-const emit=d=>{for(const c in subs)subs[c]({docs:Object.entries(d[c]).map(([id,v])=>({id,data:()=>v}))})};
-const write=d=>{localStorage.setItem(KEY,JSON.stringify(d));emit(d)};
-const store={collection:c=>({onSnapshot:f=>{subs[c]=f;const d=read();f({docs:Object.entries(d[c]).map(([id,v])=>({id,data:()=>v}))})}}),
- doc:p=>{const[c,i]=p.split('/');return{set:async v=>{const d=read();d[c][i]=v;write(d)},delete:async()=>{const d=read();delete d[c][i];write(d)}}}};
+{ // Firestore store: the same data is shared by every device signed in to this account, and it works offline.
+const $=i=>document.getElementById(i),say=t=>$('off').textContent=t;
+const cache={terms:{},items:{}},subs={terms:[],items:[]},got={terms:false,items:false};
+const snap=c=>({docs:Object.entries(cache[c]).map(([id,v])=>({id,data:()=>v}))});
+const clean=v=>JSON.parse(JSON.stringify(v));
+let started=false;
+const start=()=>{if(started)return;started=true;
+ for(const c of['terms','items'])FB.collection(c).onSnapshot(s=>{cache[c]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));got[c]=true;for(const f of subs[c])f(snap(c))},()=>say('تعذّر تحديث الجدول. تأكد من الاتصال وسجّل الدخول من جديد.'))};
+const store={collection:c=>({onSnapshot:f=>{subs[c].push(f);if(got[c])f(snap(c))}}),
+ doc:p=>({set:v=>{FB.setDoc(p,clean(v)).catch(()=>say('تعذّر حفظ التغيير. تأكد من الاتصال.'));return Promise.resolve()},
+          delete:()=>{FB.deleteDoc(p).catch(()=>say('تعذّر حذف الموعد. تأكد من الاتصال.'));return Promise.resolve()}})};
 window.claude={use:async()=>store};
-addEventListener('storage',e=>{if(e.key===KEY)emit(read())});
 navigator.storage?.persist?.().catch(()=>{});
-const $=i=>document.getElementById(i),say=t=>$('off').textContent=t;let next;
-$('exp').onclick=async()=>{const name='study-backup-'+new Date().toLocaleDateString('en-CA')+'.json',f=new File([JSON.stringify(read())],name,{type:'application/json'});
+FB.onUser(u=>{if(u){if($('lg').open)$('lg').close();start()}else if(!$('lg').open)$('lg').showModal()});
+$('lgf').onsubmit=async e=>{e.preventDefault();$('lerr').textContent='';$('lgb').disabled=true;
+ try{await FB.signIn($('le').value.trim(),$('lp').value)}catch{$('lerr').textContent='الإيميل أو كلمة المرور غير صحيحة، أو ما فيه نت. حاول مرة ثانية.'}finally{$('lgb').disabled=false}};
+$('out').onclick=async()=>{await FB.signOut();location.reload()};
+$('exp').onclick=async()=>{const name='study-backup-'+new Date().toLocaleDateString('en-CA')+'.json',f=new File([JSON.stringify({terms:cache.terms,items:cache.items})],name,{type:'application/json'});
  try{if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click()}say('جهزت النسخة. احفظها في الملفات.')}catch(e){if(e.name!='AbortError')say('ما قدرت أحفظ النسخة. حاول مرة ثانية.')}};
 $('imp').onclick=()=>$('file').click();
 const obj=x=>x&&typeof x=='object'&&!Array.isArray(x);
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
- try{const d=JSON.parse(await f.text());if(!obj(d)||!obj(d.terms)||!obj(d.items)||![...Object.values(d.terms),...Object.values(d.items)].every(obj)||!Object.values(d.items).every(x=>typeof x.name=='string'&&typeof x.term=='string'))throw 0;next={terms:d.terms,items:d.items}}catch{return say('هذا الملف ليس نسخة من جدول الدراسة.')}
- const go=()=>{try{write(next);say('تم الاستيراد: '+Object.keys(next.items).length+' موعدًا.')}catch{say('ما انحفظت النسخة على الجهاز.')}};
- const n=Object.keys(read().items).length;if(!n)return go();$('dmp').textContent='عندك '+n+' موعدًا على هذا الجهاز، وبتحل محلها '+Object.keys(next.items).length+' من الملف.';$('yes').onclick=()=>{$('dm').close();go()};$('dm').showModal()};
+ let next;try{const d=JSON.parse(await f.text());if(!obj(d)||!obj(d.terms)||!obj(d.items)||![...Object.values(d.terms),...Object.values(d.items)].every(obj)||!Object.values(d.items).every(x=>typeof x.name=='string'&&typeof x.term=='string'))throw 0;next={terms:d.terms,items:d.items}}catch{return say('هذا الملف ليس نسخة من جدول الدراسة.')}
+ const go=()=>{for(const c of['terms','items']){for(const id of Object.keys(cache[c]))if(!next[c][id])FB.deleteDoc(c+'/'+id).catch(()=>{});for(const[id,v]of Object.entries(next[c]))FB.setDoc(c+'/'+id,clean(v)).catch(()=>{})}say('تم الاستيراد: '+Object.keys(next.items).length+' موعدًا.')};
+ const n=Object.keys(cache.items).length;if(!n)return go();$('dmp').textContent='عندك '+n+' موعدًا، وبتحل محلها '+Object.keys(next.items).length+' من الملف.';$('yes').onclick=()=>{$('dm').close();go()};$('dm').showModal()};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
@@ -280,8 +289,8 @@ $('toast').children[1].onclick=()=>{$('toast').hidden=true;undoFn?.()};
 document.addEventListener('toggle',e=>{if(e.target.dataset?.k)ls('o-'+cur+e.target.dataset.k,e.target.open?'1':'0')},true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 render();
-const fail=()=>{$('msg').hidden=false;$('msg').textContent='تعذّر فتح جدولك المحفوظ على هذا الجهاز. أغلق التطبيق وافتحه من جديد.'};
-const timer=setTimeout(fail,10000);
+const fail=()=>{$('msg').hidden=false;$('msg').textContent='تعذّر فتح جدولك. أغلق التطبيق وافتحه من جديد.'};
+const timer=null;
 (async()=>{db=await window.claude?.use?.('db')||null;if(!db){clearTimeout(timer);return fail()}
  const got=new Set,sub=(c,f)=>db.collection(c).onSnapshot(s=>{const o={};for(const d of s.docs)o[d.id]=d.data();f(o);got.add(c);loaded=got.size;if(loaded>1)clearTimeout(timer);render()},()=>{clearTimeout(timer);fail()});
  sub('terms',o=>terms=o);sub('items',o=>items=o)})().catch(fail);
